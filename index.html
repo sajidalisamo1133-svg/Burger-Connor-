@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Burger Corner</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #0b0f19;
+        --card: rgba(255, 255, 255, 0.08);
+        --accent: #ff3d00;
+        --text: #fff;
+        --muted: #9ca3af;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Poppins;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 999;
+        padding: 16px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(12px);
+      }
+      nav h1 {
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 24px;
+      }
+      nav ul {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+      }
+      nav ul a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      nav ul a:hover {
+        color: var(--accent);
+      }
+      .menu-btn {
+        display: none;
+        font-size: 22px;
+        cursor: pointer;
+        color: #fff;
+      }
+
+      /* MOBILE MENU */
+      .mobile {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transform: translateY(-100%);
+        transition: 0.4s;
+        z-index: 998;
+      }
+      .mobile.active {
+        transform: translateY(0);
+      }
+      .mobile a {
+        color: #fff;
+        font-size: 22px;
+        text-decoration: none;
+      }
+
+      /* HERO */
+      .hero {
+        height: 100vh;
+        position: relative;
+        background: url("images/Classic\ Beef\ Burger.jfif")
+          center/cover;
+        background-size: cover;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+      }
+      .hero-content {
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px;
+      }
+      .hero h2 {
+        font-size: 60px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 18px;
+        margin-bottom: 20px;
+      }
+      .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 30px;
+        background: var(--accent);
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+      }
+      .btn:hover {
+        transform: scale(1.05);
+      }
+
+      /* ABOUT */
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        margin-bottom: 50px;
+        padding: 100px 8%;
+      }
+      .about img {
+        width: 100%;
+        border-radius: 20px;
+        object-fit: cover;
+      }
+      .about p {
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 16px;
+      }
+
+      /* MENU */
+      section {
+        padding: 100px 8%;
+      }
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+        margin-bottom: 20px;
+      }
+      .item {
+        background: var(--card);
+        padding: 15px;
+        border-radius: 16px;
+        text-align: center;
+        transition: 0.3s;
+      }
+      .item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      }
+      .item img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+      .item h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      .price {
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .item button {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .item button:hover {
+        transform: scale(1.05);
+      }
+
+      #moreBtn {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 12px 25px;
+        border-radius: 25px;
+        background: var(--accent);
+        color: #fff;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+        margin: auto;
+      }
+      #moreBtn:hover {
+        transform: scale(1.05);
+      }
+
+      /* CART */
+      .cart {
+        position: fixed;
+        right: 20px;
+        top: 90px;
+        width: 260px;
+        background: #000;
+        padding: 15px;
+        border-radius: 18px;
+        display: none;
+        z-index: 999;
+      }
+      .cart.active {
+        display: block;
+      }
+      .cart h3 {
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        padding: 5px 0;
+      }
+      .cart-item span {
+        cursor: pointer;
+        color: red;
+        font-weight: 600;
+      }
+      .cart-total {
+        margin-top: 10px;
+        font-weight: 600;
+        text-align: right;
+      }
+
+      /* CONTACT */
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+      .contact form {
+        background: var(--card);
+        padding: 30px;
+        border-radius: 20px;
+      }
+      .contact input,
+      .contact textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+      }
+      .contact iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 320px;
+        border: 0;
+        border-radius: 20px;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #000;
+        padding: 30px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* SOCIAL */
+      .social {
+        position: fixed;
+        right: 20px;
+        bottom: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .social a {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--accent);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        font-size: 20px;
+        transition: 0.3s;
+      }
+      .social a:hover {
+        transform: scale(1.15);
+      }
+
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+        .menu-btn {
+          display: block;
+        }
+        .hero h2 {
+          font-size: 40px;
+        }
+        .hero p {
+          font-size: 16px;
+        }
+        .about,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+        .item img {
+          height: 150px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <h1>BurgerCorner</h1>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <i class="fas fa-bars menu-btn" onclick="toggleMenu()"></i>
+    </nav>
+
+    <div class="mobile" id="mobile">
+      <a href="#about" onclick="toggleMenu()">About</a>
+      <a href="#menu" onclick="toggleMenu()">Menu</a>
+      <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-content">
+        <h2>Future Taste 2026</h2>
+        <p>Premium burgers with bold flavor</p>
+        <button class="btn" onclick="scrollToMenu()">Explore Menu</button>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="title">About Us</h2>
+      <div class="about">
+        <img
+          src="./images/Hot Lava Burger.avif"
+          alt="About Burger Corner"
+        />
+        <p>
+          Burger Corner delivers premium burgers made with fresh ingredients,
+          modern recipes, and bold taste. Since 2026, we focus on quality and
+          customer satisfaction.
+        </p>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+      <h2 class="title">Our Menu</h2>
+      <div class="menu" id="menuList">
+        <!-- First 12 items visible -->
+        <div class="item">
+          <img
+            src="./images/Classic Beef Burger.jfif"
+            alt="Classic Beef Burger"
+          />
+          <h4>Classic Beef Burger</h4>
+          <p class="price">$9.00</p>
+          <button class="btn" onclick="addCart('Classic Beef Burger',9)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Cheese Blast Burger.webp"
+            alt="Cheese Blast Burger"
+          />
+          <h4>Cheese Blast Burger</h4>
+          <p class="price">$10.00</p>
+          <button class="btn" onclick="addCart('Cheese Blast Burger',10)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="/images/Smoky BBQ.avif"
+            alt="Smoky BBQ Burger"
+          />
+          <h4>Smoky BBQ Burger</h4>
+          <p class="price">$11.00</p>
+          <button class="btn" onclick="addCart('Smoky BBQ Burger',11)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Double Trouble.webp"
+            alt="Double Trouble Burger"
+          />
+          <h4>Double Trouble Burger</h4>
+          <p class="price">$12.00</p>
+          <button class="btn" onclick="addCart('Double Trouble Burger',12)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Spicy Inferno Burger.avif"
+            alt="Spicy Inferno Burger"
+          />
+          <h4>Spicy Inferno Burger</h4>
+          <p class="price">$10.00</p>
+          <button class="btn" onclick="addCart('Spicy Inferno Burger',10)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Crispy Chicken Burger.jfif"
+            alt="Crispy Chicken Burger"
+          />
+          <h4>Crispy Chicken Burger</h4>
+          <p class="price">$9.00</p>
+          <button class="btn" onclick="addCart('Crispy Chicken Burger',9)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Zinger Burger.webp"
+            alt="Zinger Burger"
+          />
+          <h4>Zinger Burger</h4>
+          <p class="price">$10.00</p>
+          <button class="btn" onclick="addCart('Zinger Burger',10)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Peri Peri Burger.avif"
+            alt="Peri Peri Burger"
+          />
+          <h4>Peri Peri Burger</h4>
+          <p class="price">$11.00</p>
+          <button class="btn" onclick="addCart('Peri Peri Burger',11)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Monster Stack Burger.webp"
+            alt="Monster Stack Burger"
+          />
+          <h4>Monster Stack Burger</h4>
+          <p class="price">$13.00</p>
+          <button class="btn" onclick="addCart('Monster Stack Burger',13)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/veggie d b.webp"
+            alt="Veggie Delight Burger"
+          />
+          <h4>Veggie Delight Burger</h4>
+          <p class="price">$8.00</p>
+          <button class="btn" onclick="addCart('Veggie Delight Burger',8)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Mushroom-Swiss-.jpg"
+            alt="Mushroom Melt Burger"
+          />
+          <h4>Mushroom Melt Burger</h4>
+          <p class="price">$10.00</p>
+          <button class="btn" onclick="addCart('Mushroom Melt Burger',10)">
+            Add to Cart
+          </button>
+        </div>
+        <div class="item">
+          <img
+            src="./images/Black Angus Burger.webp"
+            alt="Black Angus Burger"
+          />
+          <h4>Black Angus Burger</h4>
+          <p class="price">$14.00</p>
+          <button class="btn" onclick="addCart('Black Angus Burger',14)">
+            Add to Cart
+          </button>
+        </div>
+
+        <!-- Hidden more items -->
+        <div
+          id="moreItems"
+          style="
+            display: none;
+            grid-column: 1/-1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+          "
+        >
+          <div class="item">
+            <img
+              src="./images/Cheddar Bomb Burger.jpg"
+              alt="Cheddar Bomb Burger"
+            />
+            <h4>Cheddar Bomb Burger</h4>
+            <p class="price">$11.00</p>
+            <button class="btn" onclick="addCart('Cheddar Bomb Burger',11)">
+              Add to Cart
+            </button>
+          </div>
+          <div class="item">
+            <img
+              src="./images/Smash Beef Burger.webp"
+              alt="Smash Beef Burger"
+            />
+            <h4>Smash Beef Burger</h4>
+            <p class="price">$12.00</p>
+            <button class="btn" onclick="addCart('Smash Beef Burger',12)">
+              Add to Cart
+            </button>
+          </div>
+          <div class="item">
+            <img
+              src="./images/Cheese Volcano Burger.webp"
+              alt="Cheese Volcano Burger"
+            />
+            <h4>Cheese Volcano Burger</h4>
+            <p class="price">$13.00</p>
+            <button class="btn" onclick="addCart('Cheese Volcano Burger',13)">
+              Add to Cart
+            </button>
+          </div>
+          <div class="item">
+            <img
+              src="./images/Grilled Supreme Burger.webp"
+              alt="Grilled Supreme Burger"
+            />
+            <h4>Grilled Supreme Burger</h4>
+            <p class="price">$12.00</p>
+            <button class="btn" onclick="addCart('Grilled Supreme Burger',12)">
+              Add to Cart
+            </button>
+          </div>
+          <div class="item">
+            <img
+              src="./images/Hot Lava Burger.avif"
+              alt="Hot Lava Burger"
+            />
+            <h4>Hot Lava Burger</h4>
+            <p class="price">$11.00</p>
+            <button class="btn" onclick="addCart('Hot Lava Burger',11)">
+              Add to Cart
+            </button>
+          </div>
+          <div class="item">
+            <img
+              src="./images/Urban Special Burger.webp"
+              alt="Urban Special Burger"
+            />
+            <h4>Urban Special Burger</h4>
+            <p class="price">$10.00</p>
+            <button class="btn" onclick="addCart('Urban Special Burger',10)">
+              Add to Cart
+            </button>
+          </div>
+          <div class="item">
+            <img
+              src="/images/Garden Fresh Burger.webp"
+              alt="Garden Fresh Burger"
+            />
+            <h4>Garden Fresh Burger</h4>
+            <p class="price">$9.00</p>
+            <button class="btn" onclick="addCart('Garden Fresh Burger',9)">
+              Add to Cart
+            </button>
+          </div>
+          <div class="item">
+            <img
+              src="./images/Vegan Power Burger.jfif"
+              alt="Vegan Power Burger"
+            />
+            <h4>Vegan Power Burger</h4>
+            <p class="price">$9.00</p>
+            <button class="btn" onclick="addCart('Vegan Power Burger',9)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div id="moreBtn" onclick="showMore()">More ▼</div>
+      </div>
+    </section>
+
+    <!-- CART -->
+    <div class="cart" id="cart">
+      <h3>🛒 Cart</h3>
+      <div id="cartItems"></div>
+      <p id="cartTotal"></p>
+      <button class="btn" onclick="orderWhatsApp()">Order on WhatsApp</button>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="title">Contact Us</h2>
+      <div class="contact">
+        <form>
+          <input placeholder="Your Name" />
+          <input type="email" placeholder="Email" />
+          <textarea rows="5" placeholder="Your Message"></textarea>
+          <button class="btn">Send</button>
+        </form>
+        <iframe
+          src="https://www.google.com/maps?q=Times+Square&output=embed"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>© 2026 Burger Corner • All Rights Reserved</footer>
+
+    <div class="social">
+      <a onclick="toggleCart()"><i class="fas fa-cart-shopping"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+      let cartData = [];
+      function addCart(name, price) {
+        cartData.push({ name, price });
+        renderCart();
+      }
+      function renderCart() {
+        let c = document.getElementById("cartItems"),
+          t = 0;
+        c.innerHTML = "";
+        cartData.forEach((i, x) => {
+          t += i.price;
+          c.innerHTML += `<div class="cart-item">${i.name}<span onclick="removeItem(${x})">❌</span></div>`;
+        });
+        document.getElementById("cartTotal").innerText = "Total: $" + t;
+      }
+      function removeItem(i) {
+        cartData.splice(i, 1);
+        renderCart();
+      }
+      function toggleCart() {
+        document.getElementById("cart").classList.toggle("active");
+      }
+      function orderWhatsApp() {
+        if (cartData.length === 0) return;
+        let msg = "Burger Order:%0A";
+        cartData.forEach((i) => (msg += `- ${i.name} ($${i.price})%0A`));
+        window.open(`https://wa.me/+923032861947?text=${msg}`, "_blank");
+      }
+      function toggleMenu() {
+        document.getElementById("mobile").classList.toggle("active");
+      }
+      function scrollToMenu() {
+        document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+      }
+      function showMore() {
+        let items = document.getElementById("moreItems");
+        let btn = document.getElementById("moreBtn");
+        if (items.style.display === "none" || items.style.display === "") {
+          items.style.display = "grid";
+          btn.innerText = "Less ▲";
+        } else {
+          items.style.display = "none";
+          btn.innerText = "More ▼";
+        }
+      }
+    </script>
+  </body>
+</html>
